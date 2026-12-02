@@ -6,10 +6,16 @@
   <title>Moletse K. | Software Architect</title>
   <meta name="description" content="Portfolio of Moletse K., Software Architect. Minimalist engineering and platform design.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2252%22 cy=%2252%22 r=%2240%22 fill=%22%233b82f6%22 opacity=%220.15%22/><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22%233b82f6%22 stroke-width=%228%22/></svg>">
-  <link rel="stylesheet" href="src/style.css">
-  <script defer src="src/main.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;500&family=Outfit:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;500&family=Outfit:wght@400;600;700&display=swap"></noscript>
+  <link rel="preload" href="assests/Ryzes-ax92x.ttf" as="font" type="font/ttf" crossorigin fetchpriority="high">
+  <link rel="stylesheet" href="src/style.css" fetchpriority="high">
+  <script defer src="src/main.js" fetchpriority="high"></script>
 </head>
 <body>
+  <script>if(localStorage.getItem('theme')==='light')document.body.classList.add('light-theme');</script>
 
   <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
     <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -26,10 +32,17 @@
 
   <main class="main-container">
     
-    <h2 class="workshop-heading" id="workshop-heading"><span id="typing-text">Welcome to my Digital Workspace</span></h2>
+    <h2 class="workshop-heading" id="workshop-heading"><span id="typing-text" data-text="Welcome to my Digital Workspace"></span></h2>
+    <noscript>
+      <style>
+        #typing-text::after { content: "Welcome to my Digital Workspace"; }
+        .character-area { transform: translateX(-12px) !important; }
+      </style>
+    </noscript>
 
     <div id="character-area" class="character-area">
-      <canvas id="character-canvas"></canvas>
+      <video id="character-video" class="character-source-video" src="assests/running.mp4" muted playsinline preload="auto" fetchpriority="high" aria-hidden="true"></video>
+      <canvas id="character-canvas" width="480" height="270"></canvas>
     </div>
 
     <div class="icon-row">
@@ -37,13 +50,13 @@
       <!-- Fret.io -->
       <div class="app-icon icon-arch solid-icon" aria-label="Fret.io">
         <div class="placeholder-card fret-card fret-card-1">
-          <img src="assests/fret-screen1.jpg" alt="Fret.io Screenshot 1" class="fret-screen-img">
+          <img src="assests/fret-screen1.jpg" alt="Fret.io Screenshot 1" class="fret-screen-img" width="360" height="757" decoding="async" fetchpriority="low">
         </div>
         <div class="placeholder-card fret-card fret-card-2">
-          <img src="assests/fret-screen2.jpg" alt="Fret.io Screenshot 2" class="fret-screen-img">
+          <img src="assests/fret-screen2.jpg" alt="Fret.io Screenshot 2" class="fret-screen-img" width="360" height="755" decoding="async" fetchpriority="low">
         </div>
 
-        <img src="assests/fret-icon.png" alt="Fret.io" class="fret-icon-img">
+        <img src="assests/fret-icon.png" alt="Fret.io" class="fret-icon-img" width="256" height="256" decoding="async">
 
         <div class="hover-info">
           <h3 class="hover-title">Fret.io</h3>
@@ -56,13 +69,13 @@
       <!-- Kyoto Music -->
       <div class="app-icon icon-mobile solid-icon" aria-label="Kyoto Music">
         <div class="placeholder-card kyoto-card kyoto-card-1">
-          <img src="assests/kyoto-screen1.jpg" alt="Kyoto Music Screenshot 1" class="kyoto-screen-img">
+          <img src="assests/kyoto-screen1.jpg" alt="Kyoto Music Screenshot 1" class="kyoto-screen-img" width="360" height="700" decoding="async" fetchpriority="low">
         </div>
         <div class="placeholder-card kyoto-card kyoto-card-2">
-          <img src="assests/kyoto-screen2.png" alt="Kyoto Music Screenshot 2" class="kyoto-screen-img">
+          <img src="assests/kyoto-screen2.png" alt="Kyoto Music Screenshot 2" class="kyoto-screen-img" width="360" height="700" decoding="async" fetchpriority="low">
         </div>
 
-        <img src="assests/kyoto-icon.jpg" alt="Kyoto Music" class="kyoto-icon-img">
+        <img src="assests/kyoto-icon.jpg" alt="Kyoto Music" class="kyoto-icon-img" width="384" height="384" decoding="async">
 
         <div class="hover-info">
           <h3 class="hover-title">Kyoto Music</h3>
@@ -70,6 +83,33 @@
           <a href="#" class="hover-button" id="kyoto-trigger">View Project</a>
         </div>
         <span class="icon-label">Kyoto Music</span>
+      </div>
+
+
+      <!-- Zaio UGC Creator -->
+      <div class="app-icon icon-ugc solid-icon" aria-label="Zaio UGC Creator">
+        <div class="placeholder-card zaio-card zaio-card-1">
+          <div class="zaio-sticker-badge">UGC Creator</div>
+          <div class="zaio-sub-badge">Zaio Institute</div>
+          <div class="zaio-icon-preview">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width: 22px; height: 22px; color: #818cf8;">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="placeholder-card zaio-card zaio-card-2">
+          <div class="zaio-handle-badge">@kutloannno</div>
+          <div class="zaio-tenure-badge">Since June 2027</div>
+        </div>
+
+        <img src="assests/zaio-logo.svg" alt="Zaio Institute of Technology Official Logo" class="zaio-icon-img" width="512" height="512" decoding="async">
+
+        <div class="hover-info">
+          <h3 class="hover-title">Zaio UGC</h3>
+          <p class="hover-desc">Paid Professional UGC Creator since June 2027. Producing high-impact developer content, coding challenges, and student spotlights across TikTok, Instagram, and YouTube @kutloannno.</p>
+          <a href="#zaio-ugc" class="hover-button" id="zaio-trigger">View UGC Work</a>
+        </div>
+        <span class="icon-label">Zaio UGC</span>
       </div>
 
       <!-- About Me -->
@@ -81,14 +121,13 @@
             <div class="sticker-badge smiley">😊</div>
             <div class="sticker-badge bottom-left">ten thousand hours</div>
             <div class="sticker-badge guitar">🎸</div>
-            <video class="about-me-video-sticker" autoplay loop muted playsinline>
+            <video class="about-me-video-sticker" loop muted playsinline preload="none" poster="assests/me-popout.jpg">
               <source src="assests/me-popout.mp4" type="video/mp4">
-              <img src="assests/me-popout.jpg" alt="Kutloano Popout">
             </video>
           </div>
         </div>
 
-        <img src="assests/me-icon-transparent.jpg" alt="About Me" class="about-me-icon-img">
+        <img src="assests/me-icon-transparent.jpg" alt="About Me" class="about-me-icon-img" width="384" height="384" decoding="async">
 
         <div class="hover-info">
           <h3 class="hover-title">Kutloano</h3>
@@ -105,6 +144,157 @@
         Hello! I'm Kutloano, a Computer Science student specializing in native Android experiences and robust full-stack web platforms. I spend my time optimizing system topologies, writing complex object-oriented logic, and pretending my code compiles on the first try.
       </p>
     </div>
+
+
+    <!-- Zaio Institute of Technology UGC Creator Section -->
+    <section class="ugc-section" id="zaio-ugc" aria-label="UGC Creator Work for Zaio Institute of Technology">
+      <div class="ugc-card">
+        
+        <div class="ugc-badge-bar">
+          <div class="ugc-badge-pill">
+            <span class="pulse-indicator"></span>
+            <span class="badge-text">Paid Professional UGC Creator</span>
+          </div>
+          <div class="ugc-tenure-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="calendar-icon">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Since June 2027</span>
+          </div>
+        </div>
+
+        <div class="ugc-header">
+          <div class="ugc-logo-container">
+            <img src="assests/zaio-logo.svg" alt="Zaio Institute of Technology Official Logo" class="ugc-zaio-logo" width="512" height="512" decoding="async">
+          </div>
+          <div class="ugc-header-info">
+            <span class="ugc-subheading">EdTech &amp; Developer Advocacy</span>
+            <h3 class="ugc-title">Zaio Institute of Technology</h3>
+            <p class="ugc-role">Paid Professional UGC Creator • Since June 2027</p>
+          </div>
+        </div>
+
+        <div class="ugc-body">
+          <p class="ugc-lead">
+            Serving as a <strong>paid professional UGC creator since June 2027</strong> for <strong>Zaio Institute of Technology</strong>. Producing viral, high-retention software engineering content, interactive coding challenges, tech bootcamp highlights, and authentic student journeys that inspire developers across Africa.
+          </p>
+          
+          <div class="ugc-highlights-grid">
+            <div class="ugc-highlight-item">
+              <div class="highlight-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div class="highlight-info">
+                <h4>Coding Bootcamps &amp; Tech Curriculum</h4>
+                <p>Translating full-stack development, modern frameworks, and accredited courses into engaging short-form videos.</p>
+              </div>
+            </div>
+
+            <div class="ugc-highlight-item">
+              <div class="highlight-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34"></path>
+                  <rect x="6" y="2" width="12" height="12" rx="2"></rect>
+                </svg>
+              </div>
+              <div class="highlight-info">
+                <h4>Student Building Challenges &amp; Hackathons</h4>
+                <p>Driving active developer community participation through coding competitions and real project sprints.</p>
+              </div>
+            </div>
+
+            <div class="ugc-highlight-item">
+              <div class="highlight-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+              </div>
+              <div class="highlight-info">
+                <h4>Viral Developer Storytelling</h4>
+                <p>Blending authentic software engineer struggles, debugging humor, and actionable career insights.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ugc-social-section">
+          <div class="ugc-social-title">
+            <span>Watch &amp; Follow My Content</span>
+            <span class="creator-handle">@kutloannno</span>
+          </div>
+          <div class="ugc-social-grid">
+            
+            <a href="https://www.tiktok.com/@kutloannno" target="_blank" rel="noopener noreferrer" class="ugc-social-card tiktok-card">
+              <div class="ugc-social-icon-box">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/>
+                </svg>
+              </div>
+              <div class="ugc-social-details">
+                <span class="platform-name">TikTok</span>
+                <span class="platform-handle">@kutloannno</span>
+              </div>
+              <div class="social-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/kutloannno" target="_blank" rel="noopener noreferrer" class="ugc-social-card instagram-card">
+              <div class="ugc-social-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div class="ugc-social-details">
+                <span class="platform-name">Instagram</span>
+                <span class="platform-handle">@kutloannno</span>
+              </div>
+              <div class="social-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </div>
+            </a>
+
+            <a href="https://www.youtube.com/@kutloannno" target="_blank" rel="noopener noreferrer" class="ugc-social-card youtube-card">
+              <div class="ugc-social-icon-box">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </div>
+              <div class="ugc-social-details">
+                <span class="platform-name">YouTube</span>
+                <span class="platform-handle">@kutloannno</span>
+              </div>
+              <div class="social-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
 
   </main>
 
@@ -136,8 +326,17 @@
           </div>
           <span class="social-label">LinkedIn</span>
         </a>
+
+        <a href="https://www.tiktok.com/@kutloannno" target="_blank" rel="noopener noreferrer" class="social-item">
+          <div class="social-icon tiktok">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1z"/>
+            </svg>
+          </div>
+          <span class="social-label">TikTok</span>
+        </a>
         
-        <a href="https://www.instagram.com/kutloanno" target="_blank" rel="noopener noreferrer" class="social-item">
+        <a href="https://www.instagram.com/kutloannno" target="_blank" rel="noopener noreferrer" class="social-item">
           <div class="social-icon instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -146,6 +345,15 @@
             </svg>
           </div>
           <span class="social-label">Instagram</span>
+        </a>
+
+        <a href="https://www.youtube.com/@kutloannno" target="_blank" rel="noopener noreferrer" class="social-item">
+          <div class="social-icon youtube">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </div>
+          <span class="social-label">YouTube</span>
         </a>
       </div>
       <div class="footer-copyright">All Right Reserved</div>
@@ -163,13 +371,13 @@
     <div class="showcase-container">
       <section class="gallery-scroll-viewport" aria-label="Fret.io Screenshot Gallery">
         <div class="gallery-scroll">
-          <img src="assests/fret-screen1.jpg" alt="Fret.io Android Application Screenshot 1">
-          <img src="assests/fret-screen2.jpg" alt="Fret.io Android Application Screenshot 2">
-          <img src="assests/fret-screen1.jpg" alt="Fret.io Chord Analyzer Interface" style="filter: hue-rotate(30deg);">
-          <img src="assests/fret-screen2.jpg" alt="Fret.io Fretboard Speedrun Game" style="filter: hue-rotate(60deg);">
-          <img src="assests/fret-screen1.jpg" alt="Fret.io Theory Arcade mode" style="filter: hue-rotate(90deg);">
-          <img src="assests/fret-screen2.jpg" alt="Fret.io Scale Analysis tool" style="filter: hue-rotate(120deg);">
-          <img src="assests/fret-screen1.jpg" alt="Fret.io Practice Session UI" style="filter: hue-rotate(150deg);">
+          <img data-src="assests/fret-screen1.jpg" alt="Fret.io Android Application Screenshot 1" width="360" height="757" decoding="async">
+          <img data-src="assests/fret-screen2.jpg" alt="Fret.io Android Application Screenshot 2" width="360" height="755" decoding="async">
+          <img data-src="assests/fret-screen1.jpg" alt="Fret.io Chord Analyzer Interface" style="filter: hue-rotate(30deg);" width="360" height="757" decoding="async">
+          <img data-src="assests/fret-screen2.jpg" alt="Fret.io Fretboard Speedrun Game" style="filter: hue-rotate(60deg);" width="360" height="755" decoding="async">
+          <img data-src="assests/fret-screen1.jpg" alt="Fret.io Theory Arcade mode" style="filter: hue-rotate(90deg);" width="360" height="757" decoding="async">
+          <img data-src="assests/fret-screen2.jpg" alt="Fret.io Scale Analysis tool" style="filter: hue-rotate(120deg);" width="360" height="755" decoding="async">
+          <img data-src="assests/fret-screen1.jpg" alt="Fret.io Practice Session UI" style="filter: hue-rotate(150deg);" width="360" height="757" decoding="async">
         </div>
       </section>
 
@@ -179,7 +387,7 @@
 
       <header class="showcase-header">
         <div class="showcase-header-left">
-          <img src="assests/fret-icon.png" alt="Fret.io App Icon" class="showcase-icon">
+          <img data-src="assests/fret-icon.png" alt="Fret.io App Icon" class="showcase-icon" width="256" height="256" decoding="async">
           <h2 class="showcase-title">Fret.io</h2>
         </div>
         <a href="https://github.com/Kutloanno/Fret.io" target="_blank" rel="noopener noreferrer" class="showcase-button">
@@ -198,33 +406,33 @@
 
       <footer class="tech-container">
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/kotlin/7F52FF" alt="Kotlin logo">
+          <img data-src="https://cdn.simpleicons.org/kotlin/7F52FF" alt="Kotlin logo" width="24" height="24" decoding="async">
           <span>Kotlin</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/jetpackcompose/4285F4" alt="Jetpack Compose logo">
+          <img data-src="https://cdn.simpleicons.org/jetpackcompose/4285F4" alt="Jetpack Compose logo" width="24" height="24" decoding="async">
           <span>Jetpack Compose</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo">
+          <img data-src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo" width="24" height="24" decoding="async">
           <span>Android SDK</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo">
+          <img data-src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo" width="24" height="24" decoding="async">
           <span>AudioTrack API</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo">
+          <img data-src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo" width="24" height="24" decoding="async">
           <span>AudioRecord API</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo">
+          <img data-src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo" width="24" height="24" decoding="async">
           <span>YIN Pitch Detection</span>
         </span>
       </footer>
 
       <section class="massive-video-container">
-        <video class="massive-showcase-video" autoplay loop muted playsinline>
+        <video class="massive-showcase-video" loop muted playsinline preload="none">
           <source src="assests/Fret.io hand.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
@@ -233,13 +441,13 @@
       <div class="qna-container">
         <div class="qna-section">
           <div class="qna-row question">
-            <img src="assests/fret-icon.png" alt="Fret.io App Icon" class="qna-avatar app-logo">
+            <img data-src="assests/fret-icon.png" alt="Fret.io App Icon" class="qna-avatar app-logo" width="256" height="256" decoding="async">
             <div class="qna-content">
               <h4>What's Fret.io and what's so cool about it?</h4>
             </div>
           </div>
           <div class="qna-row answer">
-            <img src="assests/me-icon-transparent.jpg" alt="About Me Profile Icon" class="qna-avatar profile-pic">
+            <img data-src="assests/me-icon-transparent.jpg" alt="About Me Profile Icon" class="qna-avatar profile-pic" width="384" height="384" decoding="async">
             <div class="qna-content">
               <p>Fret.io is a native Android utility for stringed instrumentalists. It sits somewhere between a real-time analyzer and a digital practice room.</p>
               <p>I wanted a tool that didn't just spit out static tabs, but actually decoded complex fingerings and mapped out modal scales interactively. It's focused heavily on high-performance rendering and keeping cognitive load to an absolute minimum while you're holding an instrument.</p>
@@ -250,13 +458,13 @@
 
         <div class="qna-section">
           <div class="qna-row question">
-            <img src="assests/fret-icon.png" alt="Fret.io App Icon" class="qna-avatar app-logo">
+            <img data-src="assests/fret-icon.png" alt="Fret.io App Icon" class="qna-avatar app-logo" width="256" height="256" decoding="async">
             <div class="qna-content">
               <h4>What's under Fret.io's hood? Which technologies were used and why?</h4>
             </div>
           </div>
           <div class="qna-row answer">
-            <img src="assests/me-icon-transparent.jpg" alt="About Me Profile Icon" class="qna-avatar profile-pic">
+            <img data-src="assests/me-icon-transparent.jpg" alt="About Me Profile Icon" class="qna-avatar profile-pic" width="384" height="384" decoding="async">
             <div class="qna-content">
               <p>It’s built entirely in Kotlin. The UI is driven by Jetpack Compose for that crisp, declarative state management. For the real-time audio processing, I had to drop down into the native Android SDK to interface directly with the device's hardware.</p>
             </div>
@@ -267,7 +475,7 @@
       <div class="tool-cards-list">
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/kotlin/7F52FF" alt="Kotlin logo">
+            <img data-src="https://cdn.simpleicons.org/kotlin/7F52FF" alt="Kotlin logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Kotlin</span>
@@ -277,7 +485,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/jetpackcompose/4285F4" alt="Jetpack Compose logo">
+            <img data-src="https://cdn.simpleicons.org/jetpackcompose/4285F4" alt="Jetpack Compose logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Jetpack Compose</span>
@@ -287,7 +495,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo">
+            <img data-src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Android SDK</span>
@@ -297,7 +505,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo">
+            <img data-src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">AudioTrack API</span>
@@ -307,7 +515,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo">
+            <img data-src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">AudioRecord API</span>
@@ -317,7 +525,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo">
+            <img data-src="https://cdn.simpleicons.org/android/3DDC84" alt="Android logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">YIN Pitch Detection</span>
@@ -342,12 +550,12 @@
       
       <section class="gallery-scroll-viewport" aria-label="Kyoto Music Screenshot Gallery">
         <div class="gallery-scroll">
-          <img src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171639.png" alt="Kyoto Music Player Interface">
-          <img src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171739.png" alt="Kyoto Music Streaming Queue">
-          <img src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171824.png" alt="Kyoto Music Album Art Display">
-          <img src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171843.png" alt="Kyoto Music Artist Dashboard">
-          <img src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171920.png" alt="Kyoto Music Merch Checkout">
-          <img src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171931.png" alt="Kyoto Music Responsive Ticket Sales">
+          <img data-src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171639.webp" alt="Kyoto Music Player Interface" width="800" height="449" decoding="async">
+          <img data-src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171739.webp" alt="Kyoto Music Streaming Queue" width="800" height="448" decoding="async">
+          <img data-src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171824.webp" alt="Kyoto Music Album Art Display" width="800" height="450" decoding="async">
+          <img data-src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171843.webp" alt="Kyoto Music Artist Dashboard" width="800" height="443" decoding="async">
+          <img data-src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171920.webp" alt="Kyoto Music Merch Checkout" width="800" height="447" decoding="async">
+          <img data-src="assests/Kyoto Music screenshots/Screenshot 2026-05-28 171931.webp" alt="Kyoto Music Responsive Ticket Sales" width="800" height="446" decoding="async">
         </div>
       </section>
 
@@ -357,7 +565,7 @@
 
       <header class="showcase-header">
         <div class="showcase-header-left">
-          <img src="assests/kyoto-icon.jpg" alt="Kyoto Music App Icon" class="showcase-icon">
+          <img data-src="assests/kyoto-icon.jpg" alt="Kyoto Music App Icon" class="showcase-icon" width="384" height="384" decoding="async">
           <h2 class="showcase-title">Kyoto Music</h2>
         </div>
         <div class="showcase-header-right">
@@ -371,7 +579,7 @@
           </a>
           <a href="https://github.com/Kutloanno/Kyoto-Music" target="_blank" rel="noopener noreferrer" class="showcase-button">
             <span>View Source</span>
-            <img src="https://cdn.simpleicons.org/github/white" alt="GitHub logo">
+            <img data-src="https://cdn.simpleicons.org/github/white" alt="GitHub logo" width="14" height="14" decoding="async">
           </a>
         </div>
       </header>
@@ -384,41 +592,41 @@
 
       <footer class="tech-container">
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/springboot/6DB33F" alt="Spring Boot logo">
+          <img data-src="https://cdn.simpleicons.org/springboot/6DB33F" alt="Spring Boot logo" width="24" height="24" decoding="async">
           <span>Spring Boot</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo">
+          <img data-src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo" width="24" height="24" decoding="async">
           <span>Thymeleaf</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare logo">
+          <img data-src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare logo" width="24" height="24" decoding="async">
           <span>Cloudflare D1</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare logo">
+          <img data-src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare logo" width="24" height="24" decoding="async">
           <span>Cloudflare R2</span>
         </span>
         <span class="tech-pill">
-          <img src="assests/paystack.svg" alt="Paystack logo">
+          <img data-src="assests/paystack.svg" alt="Paystack logo" width="24" height="24" decoding="async">
           <span>Paystack</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo">
+          <img data-src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo" width="24" height="24" decoding="async">
           <span>JavaMailSender</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/apachemaven/C3022F" alt="Apache Maven logo">
+          <img data-src="https://cdn.simpleicons.org/apachemaven/C3022F" alt="Apache Maven logo" width="24" height="24" decoding="async">
           <span>Maven</span>
         </span>
         <span class="tech-pill">
-          <img src="https://cdn.simpleicons.org/render/46E3B7" alt="Render logo">
+          <img data-src="https://cdn.simpleicons.org/render/46E3B7" alt="Render logo" width="24" height="24" decoding="async">
           <span>Render</span>
         </span>
       </footer>
 
       <section class="massive-video-container">
-        <video class="massive-showcase-video" autoplay loop muted playsinline>
+        <video class="massive-showcase-video" loop muted playsinline preload="none">
           <source src="assests/Kyoto Music screenshots/Kyoto Music video.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
@@ -429,13 +637,13 @@
         
         <div class="qna-section">
           <div class="qna-row question">
-            <img src="assests/kyoto-icon.jpg" alt="Kyoto Music App Icon" class="qna-avatar app-logo">
+            <img data-src="assests/kyoto-icon.jpg" alt="Kyoto Music App Icon" class="qna-avatar app-logo" width="384" height="384" decoding="async">
             <div class="qna-content">
               <h4>What’s under Kyoto Music’s hood? Which technologies were used and why did you choose them?</h4>
             </div>
           </div>
           <div class="qna-row answer">
-            <img src="assests/me-icon-transparent.jpg" alt="About Me Profile Icon" class="qna-avatar profile-pic">
+            <img data-src="assests/me-icon-transparent.jpg" alt="About Me Profile Icon" class="qna-avatar profile-pic" width="384" height="384" decoding="async">
             <div class="qna-content">
               <p>Kyoto Music is a high-fidelity web application built on <strong>Spring Boot</strong> and <strong>Java</strong>. The backend handles all routing, security interceptors, controller mappings, and transactional mailing, while the frontend is dynamically rendered server-side using <strong>Thymeleaf</strong> coupled with modern, responsive vanilla CSS.</p>
               <p>We wanted an architecture that was robust enough for secure payment processing and high-volume media streaming, yet lightweight and fast to scale globally. By choosing to build Kyoto Music around <strong>Cloudflare's</strong> modern serverless edge architecture, we avoided bloated database servers and high hosting overhead.</p>
@@ -451,7 +659,7 @@
         
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/springboot/6DB33F" alt="Spring Boot logo">
+            <img data-src="https://cdn.simpleicons.org/springboot/6DB33F" alt="Spring Boot logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Spring Boot</span>
@@ -461,7 +669,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo">
+            <img data-src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Thymeleaf</span>
@@ -471,7 +679,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare logo">
+            <img data-src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Cloudflare D1</span>
@@ -481,7 +689,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare logo">
+            <img data-src="https://cdn.simpleicons.org/cloudflare/F38020" alt="Cloudflare logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Cloudflare R2</span>
@@ -491,7 +699,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="assests/paystack.svg" alt="Paystack logo">
+            <img data-src="assests/paystack.svg" alt="Paystack logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Paystack</span>
@@ -501,7 +709,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo">
+            <img data-src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">JavaMailSender</span>
@@ -511,7 +719,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/apachemaven/C3022F" alt="Apache Maven logo">
+            <img data-src="https://cdn.simpleicons.org/apachemaven/C3022F" alt="Apache Maven logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Maven</span>
@@ -521,7 +729,7 @@
 
         <div class="tool-card">
           <div class="tool-card-icon">
-            <img src="https://cdn.simpleicons.org/render/46E3B7" alt="Render logo">
+            <img data-src="https://cdn.simpleicons.org/render/46E3B7" alt="Render logo" width="24" height="24" decoding="async">
           </div>
           <div class="tool-card-info">
             <span class="tool-card-name">Render</span>

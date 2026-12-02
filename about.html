@@ -6,6 +6,10 @@
   <title>About Me | Infinite Canvas</title>
   <meta name="description" content="Spatial infinite canvas about Moletse K., software architect and guitarist.">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;500&family=Outfit:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;500&family=Outfit:wght@400;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="src/style.css">
   <script defer src="src/main.js"></script>
   
@@ -59,13 +63,13 @@
     /* Floating Sleek Glassmorphism Cards */
     .canvas-node {
       position: absolute;
-      width: 330px;
+      width: min(330px, calc(100vw - 2rem));
       background: rgba(10, 10, 15, 0.7);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 24px;
       padding: 28px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.05);
       transform: translate(-50%, -50%);
       transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease, border-color 0.3s ease;
@@ -152,7 +156,7 @@
     #node-profile {
       top: 50%;
       left: 50%;
-      width: 420px;
+      width: min(420px, calc(100vw - 2rem));
       border-color: rgba(236, 72, 153, 0.15);
     }
 
@@ -166,6 +170,17 @@
       top: 60%;
       left: 30%;
       border-color: rgba(16, 185, 129, 0.15);
+    }
+
+    #node-ugc {
+      top: 62%;
+      left: 72%;
+      border-color: rgba(43, 46, 207, 0.25);
+    }
+
+    #node-ugc:hover {
+      border-color: rgba(43, 46, 207, 0.45);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5), 0 0 20px rgba(43, 46, 207, 0.2);
     }
 
     /* Custom Tech Stack Tags */
@@ -281,10 +296,49 @@
       width: 1px;
       height: 12px;
       background: var(--border-color);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .canvas-node {
+        padding: 20px;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(12, 12, 18, 0.92);
+      }
+
+      body.light-theme .canvas-node {
+        background: rgba(255, 255, 255, 0.94);
+      }
+
+      .hud-back-btn {
+        top: 1.25rem;
+        right: 1.25rem;
+        padding: 8px 16px;
+      }
+
+      .hud-navigation {
+        bottom: 1.25rem;
+        max-width: calc(100vw - 1.25rem);
+        padding: 8px 10px;
+        gap: 6px;
+        white-space: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .hud-navigation::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hud-item {
+        font-size: 0.68rem;
+      }
     }
   </style>
 </head>
 <body>
+  <script>if(localStorage.getItem('theme')==='light')document.body.classList.add('light-theme');</script>
 
   <!-- theme toggle -->
   <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
@@ -314,7 +368,7 @@
       <!-- profile card -->
       <section class="canvas-node" id="node-profile">
         <div class="profile-header">
-          <img src="assests/me-icon-transparent.jpg" alt="Kutloano profile picture" class="profile-avatar">
+          <img src="assests/me-icon-transparent.jpg" alt="Kutloano profile picture" class="profile-avatar" width="384" height="384" decoding="async">
           <div class="profile-title-block">
             <span class="node-subtitle">Software Architect</span>
             <h3>Moletse K.</h3>
@@ -356,6 +410,30 @@
         </p>
       </section>
 
+      <!-- UGC Creator for Zaio -->
+      <section class="canvas-node" id="node-ugc">
+        <div class="profile-header">
+          <img src="assests/zaio-logo.svg" alt="Zaio Institute of Technology Logo" class="profile-avatar" width="512" height="512" decoding="async" style="background:#2b2ecf; border-radius:14px; padding:2px;">
+          <div class="profile-title-block">
+            <span class="node-subtitle">Content Creation</span>
+            <h3>Zaio Institute</h3>
+          </div>
+        </div>
+        <p>
+          <strong>Paid Professional UGC Creator since June 2027.</strong> Producing high-impact developer storytelling, tech bootcamps, and student building challenges for the <strong>Zaio Institute of Technology</strong>.
+        </p>
+        <p>
+          Inspiring thousands of aspiring African software engineers across short-form video on TikTok, Instagram, and YouTube <strong style="color: #ec4899;">@kutloannno</strong>.
+        </p>
+        <div class="tech-tag-list">
+          <span class="tech-tag">TikTok</span>
+          <span class="tech-tag">Instagram</span>
+          <span class="tech-tag">YouTube</span>
+          <span class="tech-tag">EdTech</span>
+          <span class="tech-tag">Developer Advocacy</span>
+        </div>
+      </section>
+
     </div>
   </div>
 
@@ -365,11 +443,13 @@
     <div class="hud-spacer"></div>
     <button class="hud-item" onclick="focusNode('profile')">Moletse (Center)</button>
     <div class="hud-spacer"></div>
+    <button class="hud-item" onclick="focusNode('ugc')">Zaio UGC</button>
+    <div class="hud-spacer"></div>
     <button class="hud-item" onclick="focusNode('offscreen')">Off-Screen</button>
   </nav>
 
   <script>
-    // drag & inertia
+    // drag & demand-driven inertia
     const viewport = document.getElementById('spatial-viewport');
     const canvas = document.getElementById('spatial-canvas');
 
@@ -383,8 +463,25 @@
     let startPointerY = 0;
     let startCanvasX = currentX;
     let startCanvasY = currentY;
+    let rafId = null;
 
-    // mouse/touch handlers
+    function clampTargets() {
+      const minX = Math.min(0, window.innerWidth - 4000);
+      const minY = Math.min(0, window.innerHeight - 4000);
+      targetX = Math.max(minX, Math.min(0, targetX));
+      targetY = Math.max(minY, Math.min(0, targetY));
+    }
+
+    function applyTransform() {
+      canvas.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+    }
+
+    function startLerp() {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(lerpLoop);
+    }
+
+    // mouse/touch/wheel handlers
     viewport.addEventListener('mousedown', onPointerDown);
     window.addEventListener('mousemove', onPointerMove);
     window.addEventListener('mouseup', onPointerUp);
@@ -393,9 +490,16 @@
     window.addEventListener('touchmove', onPointerMove, { passive: false });
     window.addEventListener('touchend', onPointerUp);
 
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      targetX -= e.deltaX;
+      targetY -= e.deltaY;
+      clampTargets();
+      startLerp();
+    }, { passive: false });
+
     function onPointerDown(e) {
-      // ignore inside cards
-      if (e.target.closest('.canvas-node') && !e.target.classList.contains('canvas-node')) {
+      if (e.target.closest('a, button')) {
         return;
       }
       isDragging = true;
@@ -404,12 +508,11 @@
       startPointerY = pointer.clientY;
       startCanvasX = targetX;
       startCanvasY = targetY;
+      startLerp();
     }
 
     function onPointerMove(e) {
       if (!isDragging) return;
-      
-      // prevent bounce
       if (e.cancelable) e.preventDefault();
 
       const pointer = e.touches ? e.touches[0] : e;
@@ -418,45 +521,50 @@
 
       targetX = startCanvasX + dx;
       targetY = startCanvasY + dy;
-
-      // clamp bounds
-      const minX = window.innerWidth - 4000;
-      const maxX = 0;
-      const minY = window.innerHeight - 4000;
-      const maxY = 0;
-
-      targetX = Math.max(minX, Math.min(maxX, targetX));
-      targetY = Math.max(minY, Math.min(maxY, targetY));
+      clampTargets();
+      startLerp();
     }
 
     function onPointerUp() {
+      if (!isDragging) return;
       isDragging = false;
+      startLerp();
     }
 
-    // loop
+    // demand-driven loop (0 idle RAF frames when settled)
     function lerpLoop() {
-      currentX += (targetX - currentX) * 0.15; 
-      currentY += (targetY - currentY) * 0.15;
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
 
-      canvas.style.transform = `translate(${currentX}px, ${currentY}px)`;
-      requestAnimationFrame(lerpLoop);
+      if (!isDragging && Math.abs(dx) <= 0.1 && Math.abs(dy) <= 0.1) {
+        currentX = targetX;
+        currentY = targetY;
+        applyTransform();
+        rafId = null;
+        return;
+      }
+
+      currentX += dx * 0.15;
+      currentY += dy * 0.15;
+      applyTransform();
+      rafId = requestAnimationFrame(lerpLoop);
     }
-    lerpLoop();
+
+    clampTargets();
+    currentX = targetX;
+    currentY = targetY;
+    applyTransform();
 
     // handle resize
     window.addEventListener('resize', () => {
       if (!isDragging) {
-        
-        targetX = Math.max(window.innerWidth - 4000, Math.min(0, targetX));
-        targetY = Math.max(window.innerHeight - 4000, Math.min(0, targetY));
+        clampTargets();
+        startLerp();
       }
-    });
+    }, { passive: true });
 
     // HUD actions
     function focusNode(nodeName) {
-      const minX = window.innerWidth - 4000;
-      const minY = window.innerHeight - 4000;
-
       let nodeX = 2000;
       let nodeY = 2000;
 
@@ -464,18 +572,20 @@
         nodeX = 2000;
         nodeY = 2000;
       } else if (nodeName === 'workshop') {
-        nodeX = 2800; 
-        nodeY = 1600; 
+        nodeX = 2800;
+        nodeY = 1600;
       } else if (nodeName === 'offscreen') {
-        nodeX = 1200; 
-        nodeY = 2400; 
+        nodeX = 1200;
+        nodeY = 2400;
+      } else if (nodeName === 'ugc') {
+        nodeX = 2880;
+        nodeY = 2480;
       }
 
       targetX = window.innerWidth / 2 - nodeX;
       targetY = window.innerHeight / 2 - nodeY;
-
-      targetX = Math.max(minX, Math.min(0, targetX));
-      targetY = Math.max(minY, Math.min(0, targetY));
+      clampTargets();
+      startLerp();
 
       // active tab styles
       document.querySelectorAll('.hud-item').forEach(item => {
