@@ -115,6 +115,7 @@ function initPortfolio() {
   const aboutVideo = document.querySelector('.about-me-video-sticker');
   const fretModal = document.getElementById('fret-modal');
   const kyotoModal = document.getElementById('kyoto-modal');
+  const zaioModal = document.getElementById('zaio-modal');
   let aboutVideoTimer = null;
 
   const syncAboutVideo = (shouldPlay) => {
@@ -174,6 +175,7 @@ function initPortfolio() {
   };
   hydrateForTrigger(document.getElementById('fret-trigger'), fretModal);
   hydrateForTrigger(document.getElementById('kyoto-trigger'), kyotoModal);
+  hydrateForTrigger(document.getElementById('zaio-trigger'), zaioModal);
 
   appIcons.forEach((icon) => {
     updateHoverShift(icon);
@@ -376,6 +378,7 @@ function initPortfolio() {
 
   setupModal('fret-trigger', 'fret-modal', 'fret-modal-close');
   setupModal('kyoto-trigger', 'kyoto-modal', 'kyoto-modal-close');
+  setupModal('zaio-trigger', 'zaio-modal', 'zaio-modal-close');
 
   // Escape key closes active modal, active touch icon card, or expanded footer
   window.addEventListener('keydown', (e) => {
@@ -391,7 +394,7 @@ function initPortfolio() {
   });
 
   // Idle background pre-hydration of modals (delayed 2.5s after window load)
-  if (fretModal || kyotoModal) {
+  if (fretModal || kyotoModal || zaioModal) {
     window.addEventListener(
       'load',
       () => {
@@ -399,6 +402,7 @@ function initPortfolio() {
           const runIdle = () => {
             hydrateModal(fretModal);
             hydrateModal(kyotoModal);
+            hydrateModal(zaioModal);
           };
           if ('requestIdleCallback' in window) {
             window.requestIdleCallback(runIdle, { timeout: 2000 });
@@ -409,26 +413,6 @@ function initPortfolio() {
       },
       { once: true }
     );
-  }
-
-  // Zaio UGC Section Smooth Scroll Trigger
-  const zaioTrigger = document.getElementById('zaio-trigger');
-  if (zaioTrigger) {
-    zaioTrigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      clearActiveIcon();
-      const ugcSection = document.getElementById('zaio-ugc');
-      if (ugcSection) {
-        ugcSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-        const card = ugcSection.querySelector('.ugc-card');
-        if (card) {
-          card.classList.add('highlight-glow');
-          setTimeout(() => {
-            card.classList.remove('highlight-glow');
-          }, 2000);
-        }
-      }
-    });
   }
 
   // Pre-load local Ryzes font cleanly without blocking on Google Fonts
@@ -500,10 +484,12 @@ function initPortfolio() {
         uniform sampler2D u_tex;
         varying vec2 v_tex;
         void main() {
-          vec4 color = texture2D(u_tex, v_tex);
-          float dist = length(color.rgb);
-          float alpha = smoothstep(0.065, 0.10, dist);
-          gl_FragColor = vec4(color.rgb * alpha, color.a * alpha);
+          float yTop = clamp(v_tex.y * 0.5, 0.0018, 0.4982);
+          float yBot = clamp(0.5 + v_tex.y * 0.5, 0.5018, 0.9982);
+          vec3 rgb = texture2D(u_tex, vec2(v_tex.x, yTop)).rgb;
+          float a = texture2D(u_tex, vec2(v_tex.x, yBot)).r;
+          float alpha = smoothstep(0.06, 0.94, a);
+          gl_FragColor = vec4(rgb * alpha, alpha);
         }
       `;
 
@@ -570,29 +556,35 @@ function initPortfolio() {
       }
     }
 
-    // 2D Canvas fallback
+    // 2D Canvas fallback for stacked RGB + alpha matte video
     if (!drawFrame) {
       const ctx2d = charCanvas.getContext('2d', { willReadFrequently: true });
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = charCanvas.width;
+      offCanvas.height = charCanvas.height * 2;
+      const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+      const alphaLut = new Uint8Array(256);
+      for (let i = 0; i < 256; i++) {
+        const t = Math.max(0, Math.min(1, (i / 255 - 0.06) / 0.88));
+        alphaLut[i] = Math.round(t * t * (3 - 2 * t) * 255);
+      }
+
       drawFrame = (force = false) => {
         if (video.readyState < 2) return;
         const t = video.currentTime;
         if (!force && t === lastRenderedTime) return;
         lastRenderedTime = t;
-        ctx2d.drawImage(video, 0, 0, charCanvas.width, charCanvas.height);
-        const imgData = ctx2d.getImageData(0, 0, charCanvas.width, charCanvas.height);
-        const data32 = new Uint32Array(imgData.data.buffer);
-        const len = data32.length;
-        const tolSq = 400;
-        for (let i = 0; i < len; i++) {
-          const px = data32[i];
-          const r = px & 0xff;
-          const g = (px >> 8) & 0xff;
-          const b = (px >> 16) & 0xff;
-          if (r * r + g * g + b * b < tolSq) {
-            data32[i] = 0;
-          }
+        const w = charCanvas.width;
+        const h = charCanvas.height;
+        offCtx.drawImage(video, 0, 0, w, h * 2);
+        const rgbData = offCtx.getImageData(0, 0, w, h);
+        const alphaData = offCtx.getImageData(0, h, w, h);
+        const rgb = rgbData.data;
+        const alp = alphaData.data;
+        for (let i = 0, len = rgb.length; i < len; i += 4) {
+          rgb[i + 3] = alphaLut[alp[i]];
         }
-        ctx2d.putImageData(imgData, 0, 0);
+        ctx2d.putImageData(rgbData, 0, 0);
       };
       clearCanvas = () => {
         lastRenderedTime = -1;
